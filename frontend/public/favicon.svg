@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0e7490;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="30" fill="url(#grad1)"/>
+
+  <!-- "CKFE" — stylised knowledge graph nodes + edges -->
+  <!-- Central node -->
+  <circle cx="32" cy="32" r="5" fill="white"/>
+  <!-- Satellite nodes -->
+  <circle cx="16" cy="20" r="3.5" fill="white" opacity="0.9"/>
+  <circle cx="48" cy="20" r="3.5" fill="white" opacity="0.9"/>
+  <circle cx="16" cy="44" r="3.5" fill="white" opacity="0.9"/>
+  <circle cx="48" cy="44" r="3.5" fill="white" opacity="0.9"/>
+  <!-- Edges: centre → satellites -->
+  <line x1="32" y1="32" x2="16" y2="20" stroke="white" stroke-width="1.8" opacity="0.7"/>
+  <line x1="32" y1="32" x2="48" y2="20" stroke="white" stroke-width="1.8" opacity="0.7"/>
+  <line x1="32" y1="32" x2="16" y2="44" stroke="white" stroke-width="1.8" opacity="0.7"/>
+  <line x1="32" y1="32" x2="48" y2="44" stroke="white" stroke-width="1.8" opacity="0.7"/>
+  <!-- Outer ring edge (dashed feel via short strokes) -->
+  <line x1="16" y1="20" x2="48" y2="20" stroke="white" stroke-width="1.2" opacity="0.4"/>
+  <line x1="16" y1="44" x2="48" y2="44" stroke="white" stroke-width="1.2" opacity="0.4"/>
+  <line x1="16" y1="20" x2="16" y2="44" stroke="white" stroke-width="1.2" opacity="0.4"/>
+  <line x1="48" y1="20" x2="48" y2="44" stroke="white" stroke-width="1.2" opacity="0.4"/>
+</svg>

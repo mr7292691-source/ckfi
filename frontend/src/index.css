@@ -1,0 +1,259 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Code Knowledge Fabric Engine — Design System
+  Dark-first professional theme with cyan + violet accents
+  All colors must be HSL.
+*/
+
+@layer base {
+  /* Light mode (fallback) */
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    --primary: 188 95% 38%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 92%;
+    --secondary-foreground: 220 25% 10%;
+
+    --muted: 220 15% 92%;
+    --muted-foreground: 220 16% 45%;
+
+    --accent: 258 80% 62%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 85% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 220 20% 86%;
+    --input: 220 20% 86%;
+    --ring: 188 95% 38%;
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(188 95% 38%), hsl(258 80% 62%));
+    --gradient-hero: linear-gradient(160deg, hsl(220 20% 97%), hsl(220 18% 93%));
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%), hsl(220 15% 97%));
+
+    --shadow-soft: 0 2px 8px -2px hsl(220 25% 10% / 0.08);
+    --shadow-medium: 0 4px 16px -4px hsl(220 25% 10% / 0.12);
+    --shadow-strong: 0 8px 24px -6px hsl(220 25% 10% / 0.16);
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Dark mode — primary theme */
+  .dark {
+    --background: 220 20% 6%;
+    --foreground: 210 18% 94%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 210 18% 94%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 210 18% 94%;
+
+    --primary: 188 95% 50%;
+    --primary-foreground: 220 20% 6%;
+
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 210 18% 94%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 220 12% 58%;
+
+    --accent: 258 80% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 85% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 90% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 15%;
+    --ring: 188 95% 50%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(188 95% 50%), hsl(258 80% 65%));
+    --gradient-hero: linear-gradient(160deg, hsl(220 20% 6%), hsl(220 18% 10%));
+    --gradient-card: linear-gradient(135deg, hsl(220 18% 10%), hsl(220 15% 13%));
+
+    --shadow-soft: 0 2px 8px -2px hsl(0 0% 0% / 0.4);
+    --shadow-medium: 0 4px 16px -4px hsl(0 0% 0% / 0.5);
+    --shadow-strong: 0 8px 32px -6px hsl(0 0% 0% / 0.6);
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer utilities {
+  /* ── Gradients ─────────────────────────────── */
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  /* ── Text gradients ────────────────────────── */
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Shadows ───────────────────────────────── */
+  .shadow-soft   { box-shadow: var(--shadow-soft); }
+  .shadow-medium { box-shadow: var(--shadow-medium); }
+  .shadow-strong { box-shadow: var(--shadow-strong); }
+
+  /* ── Transitions ───────────────────────────── */
+  .transition-smooth { transition: var(--transition-smooth); }
+
+  /* ── Glassmorphism panels ──────────────────── */
+  .glass-panel {
+    background: hsl(220 18% 10% / 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(220 15% 22%);
+  }
+
+  /* ── Agent persona accent borders ─────────── */
+  .agent-amber  { border-color: hsl(38 90% 55%);  }
+  .agent-cyan   { border-color: hsl(188 95% 50%); }
+  .agent-violet { border-color: hsl(258 80% 65%); }
+  .agent-green  { border-color: hsl(160 85% 45%); }
+  .agent-red    { border-color: hsl(0 72% 55%);   }
+
+  /* Active agent glow */
+  .agent-active-amber  { box-shadow: 0 0 12px hsl(38 90% 55% / 0.5);  }
+  .agent-active-cyan   { box-shadow: 0 0 12px hsl(188 95% 50% / 0.5); }
+  .agent-active-violet { box-shadow: 0 0 12px hsl(258 80% 65% / 0.5); }
+  .agent-active-green  { box-shadow: 0 0 12px hsl(160 85% 45% / 0.5); }
+  .agent-active-red    { box-shadow: 0 0 12px hsl(0 72% 55% / 0.5);   }
+
+  /* Pulsing glow ring for active agent */
+  .agent-glow-amber  { animation: glow-amber  2s ease-in-out infinite; }
+  .agent-glow-cyan   { animation: glow-cyan   2s ease-in-out infinite; }
+  .agent-glow-violet { animation: glow-violet 2s ease-in-out infinite; }
+  .agent-glow-green  { animation: glow-green  2s ease-in-out infinite; }
+  .agent-glow-red    { animation: glow-red    2s ease-in-out infinite; }
+
+  @keyframes glow-amber  { 0%,100%{ box-shadow:0 0 8px hsl(38 90% 55%/0.3),0 0 24px hsl(38 90% 55%/0.15)  } 50%{ box-shadow:0 0 20px hsl(38 90% 55%/0.7),0 0 40px hsl(38 90% 55%/0.35)  } }
+  @keyframes glow-cyan   { 0%,100%{ box-shadow:0 0 8px hsl(188 95% 50%/0.3),0 0 24px hsl(188 95% 50%/0.15)} 50%{ box-shadow:0 0 20px hsl(188 95% 50%/0.7),0 0 40px hsl(188 95% 50%/0.35)} }
+  @keyframes glow-violet { 0%,100%{ box-shadow:0 0 8px hsl(258 80% 65%/0.3),0 0 24px hsl(258 80% 65%/0.15)} 50%{ box-shadow:0 0 20px hsl(258 80% 65%/0.7),0 0 40px hsl(258 80% 65%/0.35)} }
+  @keyframes glow-green  { 0%,100%{ box-shadow:0 0 8px hsl(160 85% 45%/0.3),0 0 24px hsl(160 85% 45%/0.15)} 50%{ box-shadow:0 0 20px hsl(160 85% 45%/0.7),0 0 40px hsl(160 85% 45%/0.35)} }
+  @keyframes glow-red    { 0%,100%{ box-shadow:0 0 8px hsl(0 72% 55%/0.3),  0 0 24px hsl(0 72% 55%/0.15)  } 50%{ box-shadow:0 0 20px hsl(0 72% 55%/0.7),  0 0 40px hsl(0 72% 55%/0.35)  } }
+
+  /* Completion shimmer sweep */
+  .agent-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .agent-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.06) 50%, transparent 60%);
+    animation: shimmer-sweep 2.5s ease-in-out infinite;
+  }
+  @keyframes shimmer-sweep {
+    0%   { transform: translateX(-100%); }
+    60%  { transform: translateX(100%);  }
+    100% { transform: translateX(100%);  }
+  }
+
+  /* Brain activity bouncing dots */
+  .brain-dot { animation: brain-bounce 1.1s ease-in-out infinite; }
+  .brain-dot:nth-child(2) { animation-delay: 0.18s; }
+  .brain-dot:nth-child(3) { animation-delay: 0.36s; }
+  @keyframes brain-bounce {
+    0%,80%,100% { transform: translateY(0);    opacity: 0.4; }
+    40%         { transform: translateY(-5px); opacity: 1;   }
+  }
+
+  /* Traveling packet dot along SVG path */
+  .packet-dot { animation: packet-travel 1.6s linear infinite; }
+  @keyframes packet-travel {
+    0%   { offset-distance: 0%;   opacity: 0;   }
+    8%   { opacity: 1; }
+    92%  { opacity: 1; }
+    100% { offset-distance: 100%; opacity: 0;   }
+  }
+
+  /* Dashed pipe for upcoming connections */
+  .pipe-pending {
+    stroke-dasharray: 5 5;
+    animation: pipe-dash 1s linear infinite;
+  }
+  @keyframes pipe-dash {
+    to { stroke-dashoffset: -20; }
+  }
+
+  /* Active pipe flow */
+  .pipe-active {
+    stroke-dasharray: 12 6;
+    animation: pipe-flow 0.7s linear infinite;
+  }
+  @keyframes pipe-flow {
+    to { stroke-dashoffset: -18; }
+  }
+
+  /* ── Scrollbars ────────────────────────────── */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(220 15% 25%) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 5px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(220 15% 25%);
+    border-radius: 3px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(220 15% 35%);
+  }
+
+  /* ── Live activity log ─────────────────────── */
+  .live-log {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+}
